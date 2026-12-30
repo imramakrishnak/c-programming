@@ -1,85 +1,80 @@
-# C Programming & Linux Systems Development
+# C Programming
 
-A hands-on learning repository covering C programming, GNU build tools, operating system fundamentals, Linux system programming, kernel internals, and device driver development.
-
-The objective is to understand the complete journey from C source code to machine instructions, system calls, the Linux kernel, and hardware — with practical experiments, debugging, and reproducible builds.
+A hands-on learning repository documenting my journey through C programming, from fundamental concepts to advanced language features. The focus is on understanding how C programs work, writing modular and reliable code, and developing practical problem-solving skills through exercises and projects.
 
 ## Learning objectives
 
-- Develop robust, modular C applications.
-- Understand preprocessing, compilation, assembly, linking, and the ELF format.
-- Automate builds using GNU Make and debug programs using GDB.
-- Understand computer architecture, memory management, processes, threads, and synchronization.
-- Develop Linux applications using POSIX APIs and system calls.
-- Build and debug Linux kernel modules and device drivers.
-- Apply systems programming to networking, telecom, and performance optimization.
+- Understand C syntax, data types, operators, and control flow.
+- Write reusable functions and organize multi-file programs.
+- Master arrays, strings, pointers, and dynamic memory allocation.
+- Use structures, unions, enumerations, and user-defined types.
+- Understand variable scope, lifetime, linkage, and storage duration.
+- Work with the C standard library and file handling.
+- Develop data structures, algorithms, and robust error-handling techniques.
+- Write portable, maintainable, and testable C programs.
 
-## Course roadmap
+## Learning roadmap
 
-The planned curriculum spans 32 weeks. Labs will be added progressively.
-
-| Phase | Weeks | Topics | Practical milestones |
-| --- | --- | --- | --- |
-| 1 | 1–4 | C fundamentals, functions, arrays, pointers, structures, dynamic memory | Calculator, string library, subscriber database |
-| 2 | 5–8 | GCC, Make, GDB, ELF, libraries, symbols, debugging | Multi-file project, static/shared libraries, crash analysis |
-| 3 | 9–11 | CPU architecture, assembly, cache, MMU, buses, interrupts, DMA, NUMA | Assembly inspection and memory benchmarks |
-| 4 | 12–16 | OS architecture, processes, scheduling, threads, virtual memory, filesystems | Process, thread, and memory experiments |
-| 5 | 17–20 | Linux system calls, IPC, signals, sockets, synchronization, epoll | Mini shell, thread pool, network server |
-| 6 | 21–25 | Kernel source, Kbuild, modules, memory, workqueues, procfs, sysfs, tracing | Kernel modules and monitoring |
-| 7 | 26–30 | Linux device model, character drivers, ioctl, interrupts, PCI, USB, network drivers | Virtual character and network devices |
-| 8 | 31–32+ | Performance, NUMA, networking, CPU-based AI workloads | Systems performance project |
+| Module | Topics | Practical exercises |
+| --- | --- | --- |
+| 01 | Program structure, variables, constants, data types, input/output | Hello World, arithmetic operations |
+| 02 | Arithmetic, logical, relational, bitwise operators, type conversions | Calculator, bit manipulation |
+| 03 | Conditions, switch statements, loops | Number patterns, prime numbers |
+| 04 | Functions, parameters, return values, recursion | Mathematical function library |
+| 05 | Arrays and multidimensional arrays | Searching, sorting, matrix operations |
+| 06 | Strings and the standard string library | String manipulation utilities |
+| 07 | Pointers, pointer arithmetic, pointers to arrays | Pointer-based array operations |
+| 08 | Structures, unions, enums, typedef | Student or subscriber record management |
+| 09 | Dynamic memory allocation and ownership | Dynamically sized collections |
+| 10 | Scope, storage duration, linkage, qualifiers | Modular variable and function experiments |
+| 11 | Header files, preprocessing, macros, multi-file programs | Reusable arithmetic library |
+| 12 | File handling, formatted I/O, error handling | File-based record management |
+| 13 | Function pointers, callbacks, command-line arguments | Extensible command-line calculator |
+| 14 | Linked lists, stacks, queues, trees, hash tables | Data structure library |
+| 15 | Searching, sorting, complexity, testing and defensive coding | Algorithm implementations |
+| 16 | Advanced C, portability, undefined behavior, integration | Final C programming project |
 
 ## Proposed repository structure
 
 ```text
-.
+C-Programming/
 ├── README.md
-├── 01-c-programming/
-├── 02-gcc-make-gdb-elf/
-├── 03-computer-architecture/
-├── 04-operating-systems/
-├── 05-linux-system-programming/
-├── 06-linux-kernel-programming/
-├── 07-linux-device-drivers/
-└── 08-advanced-projects/
+├── 01-Basics/
+├── 02-Operators/
+├── 03-Control-Flow/
+├── 04-Functions/
+├── 05-Arrays/
+├── 06-Strings/
+├── 07-Pointers/
+├── 08-Structures-Unions-Enums/
+├── 09-Dynamic-Memory/
+├── 10-Scope-and-Storage/
+├── 11-Modular-Programming/
+├── 12-File-Handling/
+├── 13-Function-Pointers/
+├── 14-Data-Structures/
+├── 15-Algorithms-and-Testing/
+└── 16-Advanced-C/
 ```
 
-Each completed lab should contain its own source code, Makefile where applicable, and README with the following:
-
-- Learning objectives and underlying concepts
-- Source code and implementation notes
-- Build and execution instructions
-- Debugging and verification commands
-- Expected observations, exercises, and lessons learned
-
-The structure above is a plan; directories and examples will be created as the course progresses.
+Directories and examples will be added as lessons are completed. Each module will include source code, concept explanations, practical exercises, build instructions, and verification steps.
 
 ## Development environment
 
-The primary target environment is Linux Mint (or another Debian/Ubuntu-based Linux distribution), using GCC and GNU tools.
+- Linux Mint or another Linux distribution
+- GCC (C17 as the default language standard)
+- GNU Make for multi-file examples when needed
+- Vim, Emacs, or Visual Studio Code
 
-Install user-space development tools:
+On Debian/Ubuntu-based distributions:
 
 ```bash
 sudo apt update
-sudo apt install build-essential gdb binutils valgrind strace \
-    ltrace git manpages-dev
-```
-
-Verify the environment:
-
-```bash
+sudo apt install build-essential
 gcc --version
-make --version
-gdb --version
-ld --version
-readelf --version
-uname -r
 ```
 
-Kernel labs will use a dedicated virtual machine with snapshots and kernel headers matching its running kernel. Do not load experimental modules or test driver changes on a production system.
-
-## Getting started — Lesson 1
+## Getting started
 
 Create a file named `main.c`:
 
@@ -93,14 +88,20 @@ int main(void)
     int sum = a + b;
 
     printf("Sum = %d\n", sum);
+
     return 0;
 }
 ```
 
-Compile and execute:
+Compile the program:
 
 ```bash
-gcc -std=c17 -Wall -Wextra -g -O0 main.c -o main
+gcc -std=c17 -Wall -Wextra -pedantic main.c -o main
+```
+
+Run:
+
+```bash
 ./main
 ```
 
@@ -110,126 +111,36 @@ Expected output:
 Sum = 30
 ```
 
-### Explore the compilation stages
+## Practice projects
 
-```bash
-gcc -E main.c -o main.i
-gcc -S -g -O0 main.i -o main.s
-gcc -c main.s -o main.o
-gcc main.o -o main
-```
-
-| File | Purpose |
-| --- | --- |
-| `main.c` | C source code |
-| `main.i` | Preprocessed source |
-| `main.s` | Assembly source |
-| `main.o` | Relocatable object file |
-| `main` | Executable |
-
-Examine the executable and object file:
-
-```bash
-file main main.o
-readelf -h main
-nm main.o
-objdump -d main
-```
-
-### Build using Make
-
-Create a file named `Makefile`:
-
-```makefile
-CC = gcc
-CFLAGS = -std=c17 -Wall -Wextra -g -O0
-
-.PHONY: all clean
-
-all: main
-
-main: main.o
-	$(CC) $(LDFLAGS) -o $@ $^ $(LDLIBS)
-
-main.o: main.c
-	$(CC) $(CPPFLAGS) $(CFLAGS) -c $< -o $@
-
-clean:
-	rm -f main main.o main.i main.s
-```
-
-Recipe lines must begin with a tab.
-
-```bash
-make clean
-make
-./main
-```
-
-### Debug with GDB
-
-```bash
-gdb ./main
-```
-
-At the GDB prompt:
-
-```text
-break main
-run
-next
-next
-next
-print a
-print b
-print sum
-continue
-quit
-```
-
-### Observe Linux system calls
-
-```bash
-strace -e trace=execve,write,exit_group ./main
-```
-
-This introduces the relationship between a C application, the C standard library, and the Linux system call interface.
+- [ ] Arithmetic and scientific calculator
+- [ ] String manipulation library
+- [ ] Student or telecom subscriber record manager
+- [ ] File-based address book
+- [ ] Generic data structure library
+- [ ] Command-line application with modular components
 
 ## Learning progress
 
-- [ ] Phase 1 — C fundamentals
-- [ ] Phase 2 — GCC, Make, GDB and ELF
-- [ ] Phase 3 — Computer architecture
-- [ ] Phase 4 — Operating system concepts
-- [ ] Phase 5 — Linux system programming
-- [ ] Phase 6 — Linux kernel programming
-- [ ] Phase 7 — Linux device drivers
-- [ ] Phase 8 — Advanced projects
+- [ ] C fundamentals and control flow
+- [ ] Functions, recursion, arrays, and strings
+- [ ] Pointers and memory management
+- [ ] Structures, unions, and enumerations
+- [ ] Modular programming and preprocessing
+- [ ] File handling and the C standard library
+- [ ] Function pointers and advanced C
+- [ ] Data structures and algorithms
+- [ ] Final project
 
 ## References
 
-### Books
-
-- Kernighan and Ritchie — *The C Programming Language*, 2nd edition
+- Brian W. Kernighan and Dennis M. Ritchie — *The C Programming Language*, 2nd edition
 - K. N. King — *C Programming: A Modern Approach*, 2nd edition
-- Bryant and O'Hallaron — *Computer Systems: A Programmer's Perspective*
-- Arpaci-Dusseau and Arpaci-Dusseau — *Operating Systems: Three Easy Pieces*
-- Michael Kerrisk — *The Linux Programming Interface*
-- Robert Love — *Linux Kernel Development*, 3rd edition
-
-### Documentation
-
-- [GCC documentation](https://gcc.gnu.org/onlinedocs/)
-- [GNU Make manual](https://www.gnu.org/software/make/manual/)
-- [GDB documentation](https://sourceware.org/gdb/documentation/)
-- [Linux man-pages](https://man7.org/linux/man-pages/)
-- [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/)
-- [Linux kernel documentation](https://docs.kernel.org/)
-
-Kernel APIs evolve. Older books are useful for fundamentals, but driver examples must be checked against the target kernel version and its documentation.
+- Stephen G. Kochan — *Programming in C*
+- [C language reference](https://en.cppreference.com/w/c.html)
 
 ## Author
 
 **Ramakrishna Kommineni** — [GitHub](https://github.com/imramakrishnak)
 
-This repository documents an independent, practical learning journey in C and Linux systems engineering. Examples are intended for personal educational use.
+This repository is maintained as part of my independent learning and practical exploration of the C programming language.
